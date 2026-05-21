@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoalMine IQ — Smart Mine Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">⛏</div>
+        <div>
+          <div class="logo-title">CoalMine<span>IQ</span></div>
+          <div class="logo-sub">Smart Analytics v2.4</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="production">
+          <span class="nav-icon">📊</span> Coal Production
+        </button>
+        <button class="nav-item" data-tab="predictive">
+          <span class="nav-icon">🔮</span> Predictive Analysis
+        </button>
+        <button class="nav-item" data-tab="machines">
+          <span class="nav-icon">⚙️</span> Machine Monitoring
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-dot"></div>
+        <span>All Systems Nominal</span>
+      </div>
+
+      <div class="mine-selector">
+        <label>Active Mine Site</label>
+        <select id="mineSite">
+          <option>Singareni Block-A</option>
+          <option>Talcher Coalfields</option>
+          <option>Jharia Zone-3</option>
+          <option>Korba Central</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="pageTitle">Coal Production Data</h1>
+          <div class="breadcrumb">Dashboard / <span id="breadSub">Production</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-badge"><span></span>LIVE</div>
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="shift-badge">Shift B — Day</div>
+        </div>
+      </header>
+
+      <!-- ===================== TAB: PRODUCTION ===================== -->
+      <section class="tab-content active" id="tab-production">
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-label">Today's Output</div>
+            <div class="kpi-value" id="kpi-output">4,280 <span>MT</span></div>
+            <div class="kpi-trend up">▲ 6.2% vs yesterday</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Target</div>
+            <div class="kpi-value">1.2 <span>Lakh MT</span></div>
+            <div class="kpi-trend">
+              <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+              <span>72% achieved</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Shifts</div>
+            <div class="kpi-value">3 <span>/ 3</span></div>
+            <div class="kpi-trend up">▲ Full capacity</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ore Quality Grade</div>
+            <div class="kpi-value">G7 <span>/ G9</span></div>
+            <div class="kpi-trend neutral">→ Stable</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="chart-header">
+              <span>Weekly Production (MT per day)</span>
+              <div class="chart-controls">
+                <button class="chip active">7D</button>
+                <button class="chip">30D</button>
+                <button class="chip">90D</button>
+              </div>
+            </div>
+            <canvas id="productionChart" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><span>Output by Layer</span></div>
+            <canvas id="layerChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="chart-header"><span>Shift-Wise Production Log</span>
+            <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Shift</th><th>Zone</th><th>Output (MT)</th><th>Efficiency %</th><th>Status</th></tr></thead>
+            <tbody id="productionTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: PREDICTIVE ===================== -->
+      <section class="tab-content" id="tab-predictive">
+
+        <div class="kpi-row">
+          <div class="kpi-card alert">
+            <div class="kpi-label">Failure Risk — Belt Conv. #3</div>
+            <div class="kpi-value red">87 <span>%</span></div>
+            <div class="kpi-trend down">▼ Critical — Act Now</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Next Maintenance Window</div>
+            <div class="kpi-value">36 <span>hrs</span></div>
+            <div class="kpi-trend neutral">→ Scheduled</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">AI Confidence Score</div>
+            <div class="kpi-value">94.3 <span>%</span></div>
+            <div class="kpi-trend up">▲ High Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Alerts This Week</div>
+            <div class="kpi-value">12 <span>alerts</span></div>
+            <div class="kpi-trend down">▼ 3 critical</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="chart-header"><span>30-Day Production Forecast (ML Model)</span></div>
+            <canvas id="forecastChart" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><span>Failure Probability by Machine</span></div>
+            <canvas id="riskChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <div class="alert-panel">
+          <div class="chart-header"><span>⚠ Predictive Alerts</span></div>
+          <div id="alertList"></div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: MACHINES ===================== -->
+      <section class="tab-content" id="tab-machines">
+
+        <div class="machine-grid" id="machineGrid"></div>
+
+        <div class="charts-row" style="margin-top:1.5rem">
+          <div class="chart-card wide">
+            <div class="chart-header"><span>Vibration & Temperature Trends (Last 24h)</span></div>
+            <canvas id="sensorChart" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><span>Maintenance Status</span></div>
+            <canvas id="maintChart" height="180"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
